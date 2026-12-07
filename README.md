@@ -12,27 +12,27 @@ Arguments are split shell-style (`shlex`) and passed straight to the program as 
 
 ## Configuration
 
-| key | default | meaning |
-|---|---|---|
-| `allowed_users` | `[]` | Matrix IDs that may run commands. Everyone else is ignored. |
-| `allowed_rooms` | `[]` | Room IDs where commands are accepted. Empty means any room. |
-| `command_prefix` | `run` | The bot command (`!run`). Takes effect after an instance reload. |
-| `default_timeout` | `60` | Seconds before a run is killed. |
-| `max_output` | `4000` | Characters of combined stdout/stderr posted back. |
-| `commands_file` | `null` | Optional YAML or JSON file. It can hold `commands`, `allowed_users` and `allowed_rooms`, or just the commands mapping itself. It is re-read on every message: its commands override inline ones with the same name, and `allowed_users`/`allowed_rooms` in the file replace the instance values. |
-| `commands` | `{}` | Inline commands. |
+| key               | default | meaning                                                                                                                                                                                                                                                                                          |
+|-------------------|---------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `allowed_users`   | `[]`    | Matrix IDs that may run commands. Everyone else is ignored.                                                                                                                                                                                                                                      |
+| `allowed_rooms`   | `[]`    | Room IDs where commands are accepted. Empty means any room.                                                                                                                                                                                                                                      |
+| `command_prefix`  | `run`   | The bot command (`!run`). Takes effect after an instance reload.                                                                                                                                                                                                                                 |
+| `default_timeout` | `60`    | Seconds before a run is killed.                                                                                                                                                                                                                                                                  |
+| `max_output`      | `4000`  | Characters of combined stdout/stderr posted back.                                                                                                                                                                                                                                                |
+| `commands_file`   | `null`  | Optional YAML or JSON file. It can hold `commands`, `allowed_users` and `allowed_rooms`, or just the commands mapping itself. It is re-read on every message: its commands override inline ones with the same name, and `allowed_users`/`allowed_rooms` in the file replace the instance values. |
+| `commands`        | `{}`    | Inline commands.                                                                                                                                                                                                                                                                                 |
 
 Per command:
 
-| key | default | meaning |
-|---|---|---|
-| `path` | required | Absolute path of the program. |
-| `args` | `[]` | Fixed arguments placed before the user's arguments. |
-| `description` | `""` | Shown in `!run list`. |
-| `allow_args` | `false` | Whether the user may pass arguments. |
-| `max_args` | unlimited | Maximum number of user arguments. |
-| `timeout` | `default_timeout` | Per-command timeout in seconds. |
-| `user` / `group` | unset | Run as this Unix user and/or group through `sudo -n`. If both are unset, the command runs as the `maubot` user. |
+| key              | default           | meaning                                                                                                         |
+|------------------|-------------------|-----------------------------------------------------------------------------------------------------------------|
+| `path`           | required          | Absolute path of the program.                                                                                   |
+| `args`           | `[]`              | Fixed arguments placed before the user's arguments.                                                             |
+| `description`    | `""`              | Shown in `!run list`.                                                                                           |
+| `allow_args`     | `false`           | Whether the user may pass arguments.                                                                            |
+| `max_args`       | unlimited         | Maximum number of user arguments.                                                                               |
+| `timeout`        | `default_timeout` | Per-command timeout in seconds.                                                                                 |
+| `user` / `group` | unset             | Run as this Unix user and/or group through `sudo -n`. If both are unset, the command runs as the `maubot` user. |
 
 ```yaml
 commands:
