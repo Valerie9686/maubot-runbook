@@ -1,0 +1,26 @@
+# Matrix IDs allowed to run commands. Everyone else is ignored.
+allowed_users: []
+# Room IDs where commands are accepted. Empty means any room.
+allowed_rooms: []
+# Bot command, e.g. "run" -> !run <name> [args...]
+command_prefix: run
+# Default timeout in seconds.
+default_timeout: 60
+# Max characters of output posted back.
+max_output: 4000
+# Optional YAML/JSON file with a `commands` mapping, re-read on every invocation.
+# Entries there override inline commands with the same name.
+commands_file: null
+# Inline commands.
+#
+# commands:
+#   backup:
+#     path: /run/current-system/sw/bin/restic-backup
+#     args: ["--verbose"]
+#     description: Run a backup now
+#     allow_args: true
+#     max_args: 2
+#     timeout: 600
+#     user: backup
+#     group: backup
+commands: {}

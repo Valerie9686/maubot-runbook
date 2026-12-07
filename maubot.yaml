@@ -1,0 +1,11 @@
+maubot: 0.1.0
+id: cat.ori.runbook
+version: 0.1.0
+license: MIT
+modules:
+  - runbook
+main_class: RunbookBot
+config: true
+extra_files:
+  - base-config.yaml
+database: false
